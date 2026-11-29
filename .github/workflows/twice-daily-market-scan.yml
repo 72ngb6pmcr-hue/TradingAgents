@@ -25,7 +25,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install scanner dependencies
-        run: python -m pip install "yfinance>=0.2,<2" "pandas>=2,<4"
+        run: python -m pip install "yfinance>=0.2,<2" "pandas>=2,<4" "python-dotenv>=1,<2"
       - name: Run market scan (no API keys or execution)
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
