@@ -147,7 +147,7 @@ def main(argv=None) -> int:
         "candidates": len(result["candidates"]), "artifact": str(args.output),
         "trade_executed": False,
     }, ensure_ascii=False))
-    return 0
+    return 0 if result["status"] == "OBSERVATIONS_READY" else 2
 
 
 if __name__ == "__main__":
