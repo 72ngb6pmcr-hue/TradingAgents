@@ -23,9 +23,20 @@ class IntegrityTests(unittest.TestCase):
             "session_date":"2026-11-12",
             "fills":[{"trade_id":"t1","date":"2026-11-12","ticker":"VWCE.DE",
                       "status":"PAPER_FILL_EOD_PROXY_NOT_EXECUTABLE","broker_order_sent":False,
+                      "instrument_currency":"EUR",
                       "quote_and_fx":{"quote":{"date":"2026-11-12","executable":False,"source":"https://example.org/price"},
-                                      "fx":{"date":"2026-11-12","source":"https://example.org/fx"}}}]}))
+                                      "fx":{"date":"2026-11-12","ccy":"EUR","pln_per_unit":"4.30","source":"https://example.org/fx"}}}]}))
         self.assertTrue(audit(self.root)["new_orders_allowed"])
+    def test_missing_currency_blocks(self):
+        self.test_valid_receipt_passes()
+        path = self.root / "receipts/2026-11-12.json"
+        receipt = json.loads(path.read_text())
+        fill = receipt["fills"][0]
+        del fill["instrument_currency"]
+        del fill["quote_and_fx"]["fx"]["ccy"]
+        path.write_text(json.dumps(receipt))
+        self.assertFalse(audit(self.root)["new_orders_allowed"])
+
     def test_bad_evidence_blocks(self):
         (self.root / "receipts").mkdir()
         (self.root / "receipts/2026-11-12.json").write_text(json.dumps({
