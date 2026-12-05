@@ -43,7 +43,12 @@ def audit(root: Path) -> dict:
                           and fill.get("instrument_currency") == "PLN"
                           and fx.get("pln_per_unit") == "1"
                           and fx.get("source") == "Domestic PLN")
-                         or (fx.get("ccy") != "PLN"
+                         or (isinstance(fx.get("ccy"), str)
+                             and len(fx["ccy"]) == 3
+                             and fx["ccy"].isascii()
+                             and fx["ccy"].isalpha()
+                             and fx["ccy"].isupper()
+                             and fx.get("ccy") != "PLN"
                              and fx.get("ccy") == fill.get("instrument_currency")
                              and str(fx.get("source", "")).startswith("https://")))
                 or any(fill.get(k) != v for k, v in tx.items())):
