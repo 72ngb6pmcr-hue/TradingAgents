@@ -3,7 +3,7 @@
   "mode": "PAPER_ONLY",
   "currency": "PLN",
   "initial_cash_pln": "100000.00",
-  "cash_pln": "25878.98",
+  "cash_pln": "6880.90",
   "realized_pnl_pln": "0.00",
   "positions": {
     "ETFBW20TR.WA": {
@@ -21,6 +21,10 @@
     "4GLD.DE": {
       "quantity": 19,
       "cost_basis_pln": "9507.37"
+    },
+    "SXRV.DE": {
+      "quantity": 3,
+      "cost_basis_pln": "18998.08"
     }
   },
   "transactions": [
@@ -91,6 +95,29 @@
       "execution_guaranteed": false,
       "price_source": "https://www.marketscreener.com/quote/etf/XETRA-GOLD-ETC-EUR-746701/quotes/",
       "fx_source": "https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/"
+    },
+    {
+      "trade_id": "initial-20261105-SXRV.DE",
+      "date": "2026-12-11",
+      "side": "BUY",
+      "ticker": "SXRV.DE",
+      "quantity": 3,
+      "price_pln": "6316.90",
+      "gross_pln": "18950.70",
+      "fee_pln": "47.38",
+      "realized_pnl_pln": "0.00",
+      "fee_rate": "0.0025",
+      "status": "PAPER_FILL_EOD_PROXY",
+      "market": "XETRA",
+      "currency": "EUR",
+      "price_local": "1410.40",
+      "quoted_at": "2026-12-11T17:35:51+01:00",
+      "fx_pln": "4.4788",
+      "fx_table": "241/A/NBP/2026",
+      "execution_guaranteed": false,
+      "price_source": "https://stockanalysis.com/quote/etr/SXRV/history/",
+      "fx_source": "https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/",
+      "decision_basis": "Previously authorized initial target from strategy.json, no new event signal"
     }
   ]
 }
