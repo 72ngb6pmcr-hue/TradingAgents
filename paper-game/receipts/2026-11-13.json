@@ -1,0 +1,58 @@
+{
+  "session_date": "2026-11-13",
+  "mode": "PAPER_ONLY",
+  "status": "MIGRATED_JOURNAL_ONLY",
+  "trade_executed": false,
+  "simulated_fills": 1,
+  "fills": [
+    {
+      "trade_id": "initial-20261105-4GLD.DE",
+      "date": "2026-11-13",
+      "side": "BUY",
+      "ticker": "4GLD.DE",
+      "quantity": 19,
+      "price_pln": "499.14",
+      "gross_pln": "9483.66",
+      "fee_pln": "23.71",
+      "realized_pnl_pln": "0.00",
+      "fee_rate": "0.0025",
+      "status": "PAPER_FILL_EOD_PROXY_NOT_EXECUTABLE",
+      "market": "XETRA",
+      "instrument_currency": "EUR",
+      "quote_and_fx": {
+        "quote": {
+          "symbol": "4GLD.DE",
+          "date": "2026-11-13",
+          "close_native": "113.26",
+          "quoted_at": "2026-11-13T17:35:47+01:00",
+          "executable": false,
+          "source": "https://www.marketscreener.com/quote/etf/XETRA-GOLD-ETC-EUR-746701/quotes/"
+        },
+        "fx": {
+          "ccy": "EUR",
+          "date": "2026-11-13",
+          "pln_per_unit": "4.4070",
+          "source": "https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/",
+          "table": "221/A/NBP/2026"
+        },
+        "reference_price_pln": "499.14"
+      },
+      "broker_order_sent": false,
+      "original_metadata": {
+        "status": "PAPER_FILL_EOD_PROXY",
+        "market": "XETRA",
+        "currency": "EUR",
+        "price_local": "113.26",
+        "quoted_at": "2026-11-13T17:35:47+01:00",
+        "fx_pln": "4.4070",
+        "fx_table": "221/A/NBP/2026",
+        "execution_guaranteed": false,
+        "price_source": "https://www.marketscreener.com/quote/etf/XETRA-GOLD-ETC-EUR-746701/quotes/",
+        "fx_source": "https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/"
+      }
+    }
+  ],
+  "errors": [],
+  "valuation": null,
+  "provenance": "Reconstructed 2026-12-13 from paper-game/portfolio.json at be1b8d06db120beedc8db43a3fc4282a2bf14463. No independent market, volume or FX verification. No new fill."
+}

@@ -51,6 +51,11 @@ def build_report(root: Path) -> dict:
     valuations = [(r["session_date"], r["valuation"]) for r in receipts
                   if isinstance(r.get("valuation"), dict) and
                   r["valuation"].get("equity_pln") is not None]
+    # A prior valuation cannot represent a portfolio with later fills.
+    last_trade = max((tx["date"] for tx in portfolio.transactions), default="")
+    if valuations and valuations[-1][0] < last_trade:
+        valuations = []
+    migrated = [r["session_date"] for r in receipts if r.get("status") == "MIGRATED_JOURNAL_ONLY"]
     latest = valuations[-1] if valuations else None
     previous = valuations[-2] if len(valuations) > 1 else None
     result = {
@@ -58,6 +63,7 @@ def build_report(root: Path) -> dict:
         "cash_pln": str(portfolio.cash_pln),
         "confirmed_paper_transactions": len(portfolio.transactions),
         "real_orders": 0,
+        "journal_only_dates_without_independent_verification": migrated,
         "valuation_status": "VERIFIED_EOD_PROXY" if latest else "UNAVAILABLE",
         "latest_session": latest[0] if latest else None,
         "valuation_provenance": "STORED_RECEIPT_NOT_INDEPENDENT_PRICE_VERIFICATION",
